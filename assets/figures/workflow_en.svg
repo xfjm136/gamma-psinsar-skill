@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1140" viewBox="0 0 1200 1140">
+<title>PS-InSAR数据处理流程</title>
+<desc>数据准备、影像预处理、PS点筛选与网络反演、大气与潮汐改正、结果检验和成果输出。</desc>
+<rect width="1200" height="1140" fill="white"/>
+<text x="600.0" y="32" font-family="'Times New Roman',serif" font-size="25" fill="#202020" text-anchor="middle">PS-InSAR workflow and inversion models</text>
+<rect x="24" y="56" width="1152" height="112" fill="#F3F3F3" stroke="#404040" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="40" y="81" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="start">Data preparation</text>
+<rect x="24" y="194" width="700" height="94" fill="#F1F4F6" stroke="#404040" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="40" y="219" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="start">Preprocess</text>
+<rect x="24" y="314" width="700" height="660" fill="#EAF1F7" stroke="#404040" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="40" y="339" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="start">PS network and deformation inversion</text>
+<rect x="760" y="194" width="416" height="262" fill="#F7F0E7" stroke="#404040" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="776" y="219" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="start">Atmosphere / tides</text>
+<rect x="760" y="478" width="416" height="234" fill="#F3F0E7" stroke="#404040" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="776" y="503" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="start">Phase and deformation models</text>
+<rect x="760" y="742" width="416" height="232" fill="#F1EFF5" stroke="#404040" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="776" y="767" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="start">Robustness and independent assessment</text>
+<rect x="24" y="1010" width="1152" height="94" fill="#EDF3E8" stroke="#404040" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="40" y="1035" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="start">Outputs</text>
+<rect x="53" y="84" width="245" height="58" fill="white" stroke="#404040" stroke-width="1.15"/>
+<rect x="49" y="88" width="245" height="58" fill="white" stroke="#404040" stroke-width="1.15"/>
+<rect x="45" y="92" width="245" height="58" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="167.5" y="118.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Sentinel-1 SLC data</text>
+<text x="167.5" y="139.0" font-family="'Times New Roman',serif" font-size="10.714285714285714" fill="#202020" text-anchor="middle">Ascending and descending tracks separately</text>
+<polygon points="345,92 703,92 688,150 330,150" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="516.5" y="118.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Precise orbits and DEM</text>
+<text x="516.5" y="139.0" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">Verify orbits and DEM vertical datum</text>
+<polygon points="810,92 1141,92 1126,150 795,150" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="126.94" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">ERA5 atmosphere / PySolid tides</text>
+<rect x="45" y="228" width="200" height="44" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="145.0" y="254.0510344827586" font-family="'Times New Roman',serif" font-size="12.275862068965516" fill="#202020" text-anchor="middle">Import and reference geometry</text>
+<rect x="275" y="228" width="200" height="44" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="375.0" y="247.0" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="middle">TOPS coregistration</text>
+<text x="375.0" y="268.0" font-family="'Times New Roman',serif" font-size="13.846153846153847" fill="#202020" text-anchor="middle">Intensity matching and ESD</text>
+<rect x="505" y="228" width="198" height="44" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="604.0" y="254.14857142857142" font-family="'Times New Roman',serif" font-size="12.57142857142857" fill="#202020" text-anchor="middle">Postfit checks and AOI masks</text>
+<rect x="55" y="353" width="260" height="46" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="185.0" y="381.94" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Amplitude screening</text>
+<rect x="55" y="427" width="260" height="46" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="185.0" y="455.61" font-family="'Times New Roman',serif" font-size="16.999999999999996" fill="#202020" text-anchor="middle">Spatial network construction</text>
+<rect x="55" y="550" width="260" height="52" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="185.0" y="573.0" font-family="'Times New Roman',serif" font-size="16.999999999999996" fill="#202020" text-anchor="middle">Joint spatial-arc estimation</text>
+<text x="185.0" y="594.0" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">GAMMA def_mod_pt</text>
+<rect x="55" y="626" width="260" height="48" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="185.0" y="655.8177777777778" font-family="'Times New Roman',serif" font-size="17.629629629629626" fill="#202020" text-anchor="middle">Space-time phase unwrapping</text>
+<polygon points="185.0,712 305,747.0 185.0,782 65,747.0" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="185.0" y="752.61" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="middle">Coherence and closure</text>
+<rect x="55" y="811" width="260" height="50" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="185.0" y="841.94" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">PS backbone selection</text>
+<rect x="410" y="353" width="280" height="46" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="550.0" y="373.0" font-family="'Times New Roman',serif" font-size="14.33333333333333" fill="#202020" text-anchor="middle">Multi-reference point interferometry</text>
+<text x="550.0" y="394.0" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">Baseline screening and point phase</text>
+<rect x="410" y="427" width="280" height="46" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="550.0" y="454.257" font-family="'Times New Roman',serif" font-size="12.899999999999999" fill="#202020" text-anchor="middle">Flat-Earth and topographic phase removal</text>
+<rect x="410" y="501" width="280" height="46" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="550.0" y="528.4810526315789" font-family="'Times New Roman',serif" font-size="13.57894736842105" fill="#202020" text-anchor="middle">Atmospheric and tidal phase correction</text>
+<rect x="410" y="718" width="280" height="58" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="550.0" y="744.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Reject inconsistent arcs</text>
+<text x="550.0" y="765.0" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">Refit and audit supplementary arcs</text>
+<rect x="410" y="811" width="280" height="50" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="550.0" y="841.871724137931" font-family="'Times New Roman',serif" font-size="17.793103448275858" fill="#202020" text-anchor="middle">Multi-anchor PS densification</text>
+<rect x="230" y="908" width="320" height="50" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="390.0" y="930.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Velocity and epoch displacement</text>
+<text x="390.0" y="951.0" font-family="'Times New Roman',serif" font-size="14.634146341463415" fill="#202020" text-anchor="middle">Joint height fit; retain nonlinear motion</text>
+<rect x="795" y="236" width="346" height="48" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="257.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Dry/wet delay and solid Earth tides</text>
+<text x="968.0" y="278.0" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">ERA5 / PySolid</text>
+<rect x="795" y="306" width="346" height="48" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="335.94" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Viewing-geometry projection</text>
+<rect x="795" y="376" width="346" height="48" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="405.94" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Per-epoch phase corrections</text>
+<rect x="795" y="523" width="346" height="60" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="550.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Spatial-arc phase model</text>
+<text x="968.0" y="571.0" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">φ = a·Δv + b·Δh + r</text>
+<rect x="795" y="624" width="346" height="60" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="651.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Epoch-phase model</text>
+<text x="968.0" y="672.0" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">φ(t) = c + a(t)v + H(t)h + r(t)</text>
+<rect x="790" y="785" width="356" height="54" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="809.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Parameter and reference sensitivity</text>
+<text x="968.0" y="830.0" font-family="'Times New Roman',serif" font-size="14.297872340425531" fill="#202020" text-anchor="middle">Thresholds, dates, references, integer branches</text>
+<rect x="790" y="905" width="356" height="54" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="929.0" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Independent acquisition assessment</text>
+<text x="968.0" y="950.0" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">Held-out dates; short/cross-year prediction</text>
+<rect x="868" y="980" width="200" height="30" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="968.0" y="1000.61" font-family="'Times New Roman',serif" font-size="17" fill="#202020" text-anchor="middle">Geocoding</text>
+<rect x="45" y="1049" width="250" height="40" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="170.0" y="1074.94" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Mean LOS velocity</text>
+<rect x="320" y="1049" width="250" height="40" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="445.0" y="1074.3742857142856" font-family="'Times New Roman',serif" font-size="16.285714285714285" fill="#202020" text-anchor="middle">LOS displacement time series</text>
+<rect x="595" y="1049" width="270" height="40" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="730.0" y="1074.6441379310345" font-family="'Times New Roman',serif" font-size="17.103448275862064" fill="#202020" text-anchor="middle">Point quality and uncertainty</text>
+<rect x="890" y="1049" width="265" height="40" fill="white" stroke="#404040" stroke-width="1.15"/>
+<text x="1022.5" y="1074.94" font-family="'Times New Roman',serif" font-size="18" fill="#202020" text-anchor="middle">Subsidence candidates</text>
+<polyline points="167.5,150 167.5,182" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polyline points="516.5,150 516.5,182 145,182" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polyline points="145,182 145,228" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="145,228 142.14567682858302,221.60837741781384 147.85432317141698,221.60837741781384" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="245,250 275,250" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="275,250 268.60837741781387,252.85432317141698 268.60837741781387,247.14567682858302" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="475,250 505,250" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="505,250 498.60837741781387,252.85432317141698 498.60837741781387,247.14567682858302" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="604,272 604,303 365,303 365,344 185,344 185,353" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="185,353 182.14567682858302,346.60837741781387 187.85432317141698,346.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="550,303 550,353" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="550,353 547.145676828583,346.60837741781387 552.854323171417,346.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="185,399 185,427" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="185,427 182.14567682858302,420.60837741781387 187.85432317141698,420.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="315,376 410,376" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="410,376 403.60837741781387,378.854323171417 403.60837741781387,373.145676828583" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="185,473 185,550" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="185,550 182.14567682858302,543.6083774178138 187.85432317141698,543.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="550,399 550,427" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="550,427 547.145676828583,420.60837741781387 552.854323171417,420.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="550,473 550,501" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="550,501 547.145676828583,494.60837741781387 552.854323171417,494.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="550,547 550,576 315,576" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="315,576 321.39162258218613,573.145676828583 321.3916225821862,578.854323171417" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="185,602 185,626" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="185,626 182.14567682858302,619.6083774178138 187.85432317141698,619.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="185,674 185,712" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="185,712 182.14567682858302,705.6083774178138 187.85432317141698,705.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="185,782 185,811" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="185,811 182.14567682858302,804.6083774178138 187.85432317141698,804.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<text x="200" y="804" font-family="'Times New Roman',serif" font-size="13" fill="#202020" text-anchor="start">Pass</text>
+<polyline points="305,747 410,747" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="410,747 403.60837741781387,749.854323171417 403.60837741781387,744.145676828583" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<text x="358" y="738" font-family="'Times New Roman',serif" font-size="13" fill="#202020" text-anchor="middle">Fail</text>
+<polyline points="315,836 410,836" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="410,836 403.60837741781387,838.854323171417 403.60837741781387,833.145676828583" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="550,861 550,891 390,891 390,908" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="390,908 387.145676828583,901.6083774178138 392.854323171417,901.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="968,150 968,236" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="968,236 965.145676828583,229.60837741781384 970.854323171417,229.60837741781384" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="968,284 968,306" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="968,306 965.145676828583,299.60837741781387 970.854323171417,299.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="968,354 968,376" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="968,376 965.145676828583,369.60837741781387 970.854323171417,369.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="968,424 968,469 738,469 738,524 690,524" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="690,524 696.3916225821862,521.145676828583 696.3916225821862,526.854323171417" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="795,553 735,553 735,611 330,611 330,590 315,590" fill="none" stroke="#202020" stroke-width="1.3" stroke-dasharray="5 3"/>
+<polygon points="315,590 321.39162258218613,587.145676828583 321.3916225821862,592.854323171417" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="795,654 705,654 705,898 390,898 390,908" fill="none" stroke="#202020" stroke-width="1.3" stroke-dasharray="5 3"/>
+<polygon points="390,908 387.145676828583,901.6083774178138 392.854323171417,901.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="550,933 746,933 746,812 790,812" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="790,812 783.6083774178138,814.854323171417 783.6083774178138,809.145676828583" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="968,839 968,905" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="968,905 965.145676828583,898.6083774178138 970.854323171417,898.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<rect x="906" y="861" width="124" height="23" fill="#F1EFF5" stroke="#F1EFF5" stroke-width="0"/>
+<text x="968" y="878" font-family="'Times New Roman',serif" font-size="15" fill="#202020" text-anchor="middle">Freeze model and parameters</text>
+<polyline points="968,959 968,980" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="968,980 965.145676828583,973.6083774178138 970.854323171417,973.6083774178138" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="968,1010 968,1035 170,1035" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polyline points="170,1035 170,1049" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="170,1049 167.14567682858302,1042.608377417814 172.85432317141698,1042.608377417814" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="445,1035 445,1049" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="445,1049 442.145676828583,1042.608377417814 447.854323171417,1042.608377417814" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="730,1035 730,1049" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="730,1049 727.145676828583,1042.608377417814 732.854323171417,1042.608377417814" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<polyline points="968,1035 1022.5,1035" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polyline points="1022.5,1035 1022.5,1049" fill="none" stroke="#202020" stroke-width="1.3"/>
+<polygon points="1022.5,1049 1019.645676828583,1042.608377417814 1025.354323171417,1042.608377417814" fill="#202020" stroke="#404040" stroke-width="0.6"/>
+<text x="550" y="651" font-family="'Times New Roman',serif" font-size="14" fill="#202020" text-anchor="middle">Calibrate model coherence on training data</text>
+<text x="550" y="677" font-family="'Times New Roman',serif" font-size="14" fill="#202020" text-anchor="middle">Verify space-time phase consistency</text>
+<text x="968" y="607" font-family="'Times New Roman',serif" font-size="13" fill="#202020" text-anchor="middle">v: velocity; h: residual height; r: residual</text>
+<text x="968" y="702" font-family="'Times New Roman',serif" font-size="13" fill="#202020" text-anchor="middle">a, b, H: acquisition times and geometry</text>
+<text x="600.0" y="1127" font-family="'Times New Roman',serif" font-size="14" fill="#202020" text-anchor="middle">Dashed lines: model constraints. Separate tracks, internal relative datum; retain residuals in epoch displacement.</text>
+</svg>

@@ -1,0 +1,90 @@
+flowchart TB
+    subgraph data["Data preparation"]
+        direction TB
+        slc["Sentinel-1 SLC data<br/>Ascending and descending tracks separately"]
+        aux["Precise orbits and DEM<br/>Verify orbits and DEM vertical datum"]
+        met["ERA5 atmosphere / PySolid tides"]
+    end
+    subgraph pre["Preprocess"]
+        direction TB
+        import["Import and reference geometry"]
+        reg["TOPS coregistration<br/>Intensity matching and ESD"]
+        mask["Postfit checks and AOI masks"]
+    end
+    subgraph ps["PS network and deformation inversion"]
+        direction TB
+        candidate["Amplitude screening"]
+        network["Spatial network construction"]
+        arc["Joint spatial-arc estimation<br/>GAMMA def_mod_pt"]
+        unwrap["Space-time phase unwrapping"]
+        gate{"Coherence and closure"}
+        backbone["PS backbone selection"]
+        ifg["Multi-reference point interferometry<br/>Baseline screening and point phase"]
+        geom["Flat-Earth and topographic phase removal"]
+        correct["Atmospheric and tidal phase correction"]
+        reject["Reject inconsistent arcs<br/>Refit and audit supplementary arcs"]
+        dense["Multi-anchor PS densification"]
+        model["Velocity and epoch displacement<br/>Joint height fit; retain nonlinear motion"]
+    end
+    subgraph corr["Atmosphere / tides"]
+        direction TB
+        delay["Dry/wet delay and solid Earth tides<br/>ERA5 / PySolid"]
+        project["Viewing-geometry projection"]
+        phase["Per-epoch phase corrections"]
+    end
+    subgraph mdl["Phase and deformation models"]
+        direction TB
+        arc_model["Spatial-arc phase model<br/>φ = a·Δv + b·Δh + r"]
+        epoch_model["Epoch-phase model<br/>φ(t) = c + a(t)v + H(t)h + r(t)"]
+    end
+    subgraph qc["Robustness and independent assessment"]
+        direction TB
+        robust["Parameter and reference sensitivity<br/>Thresholds, dates, references, integer branches"]
+        independent["Independent acquisition assessment<br/>Held-out dates; short/cross-year prediction"]
+    end
+    subgraph out["Outputs"]
+        direction TB
+        geocode["Geocoding"]
+        rate["Mean LOS velocity"]
+        series["LOS displacement time series"]
+        quality["Point quality and uncertainty"]
+        candidate_area["Subsidence candidates"]
+    end
+    slc --> import
+    aux --> import
+    import --> reg
+    reg --> mask
+    mask --> candidate
+    mask --> ifg
+    candidate --> network
+    candidate --> ifg
+    network --> arc
+    ifg --> geom
+    geom --> correct
+    correct --> arc
+    arc --> unwrap
+    unwrap --> gate
+    gate -->|通过| backbone
+    gate -->|不通过| reject
+    backbone --> dense
+    dense --> model
+    met --> delay
+    delay --> project
+    project --> phase
+    phase --> correct
+    arc_model -.-> arc
+    epoch_model -.-> model
+    model --> robust
+    robust -->|模型与参数固定| independent
+    independent --> geocode
+    geocode --> rate
+    geocode --> series
+    geocode --> quality
+    geocode --> candidate_area
+    style data fill:#F3F3F3,stroke:#404040,stroke-dasharray:6 4
+    style pre fill:#F1F4F6,stroke:#404040,stroke-dasharray:6 4
+    style ps fill:#EAF1F7,stroke:#404040,stroke-dasharray:6 4
+    style corr fill:#F7F0E7,stroke:#404040,stroke-dasharray:6 4
+    style qc fill:#F1EFF5,stroke:#404040,stroke-dasharray:6 4
+    style mdl fill:#F3F0E7,stroke:#404040,stroke-dasharray:6 4
+    style out fill:#EDF3E8,stroke:#404040,stroke-dasharray:6 4

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "project_root": null,
+  "aoi_geojson": null,
+  "metric_crs": null,
+  "period_utc": {
+    "start": null,
+    "end": null
+  },
+  "tracks": [],
+  "height_bounds_m": [
+    -500,
+    9000
+  ],
+  "dem_vertical_datum": null,
+  "reference_groups": [],
+  "required_providers": [
+    "earthdata",
+    "cds"
+  ],
+  "private_credentials_dir": null,
+  "runtime": {
+    "science_python": null,
+    "isce_python": null,
+    "gmt": null,
+    "gamma_home": null,
+    "gamma_license_smoke_passed": false
+  },
+  "parameters": {
+    "dispersion_trials": [
+      0.25,
+      0.35,
+      0.4
+    ],
+    "coherence_primary": 0.75,
+    "coherence_control": 0.7,
+    "closure_rad": 0.02,
+    "anchor_radius_m": 800,
+    "anchor_min_paths": 2,
+    "anchor_min_separation_m": 60
+  },
+  "parameter_note": "Starting values requiring training-data calibration; not universal quality guarantees.",
+  "stages": {
+    "inventory": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "coregistration": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "candidate_selection": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "interferometry": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "corrections": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "arc_fitting": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "unwrapping_quality": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "densification": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "epoch_inversion": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "robustness": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "freeze": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [
+        "03_qc/frozen_model.json"
+      ],
+      "evidence": "03_qc/freeze_evidence.json"
+    },
+    "independent_validation": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    },
+    "export": {
+      "commands": [],
+      "inputs": [],
+      "outputs": [],
+      "evidence": null
+    }
+  }
+}

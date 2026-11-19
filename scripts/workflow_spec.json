@@ -1,0 +1,165 @@
+[
+  {
+    "id": "inventory",
+    "depends_on": [],
+    "zh": "数据与分组",
+    "en": "Data and partition",
+    "evidence_checks": [
+      "native_complex_verified",
+      "utc_verified",
+      "partition_disjoint"
+    ]
+  },
+  {
+    "id": "coregistration",
+    "depends_on": [
+      "inventory"
+    ],
+    "zh": "TOPS精密配准",
+    "en": "TOPS coregistration",
+    "evidence_checks": [
+      "postfit_checked",
+      "overlap_supported"
+    ]
+  },
+  {
+    "id": "candidate_selection",
+    "depends_on": [
+      "coregistration"
+    ],
+    "zh": "幅度离散度筛选",
+    "en": "Amplitude screening",
+    "evidence_checks": [
+      "training_only",
+      "coverage_checked"
+    ]
+  },
+  {
+    "id": "interferometry",
+    "depends_on": [
+      "candidate_selection"
+    ],
+    "zh": "多参考点目标干涉",
+    "en": "Multi-reference point interferometry",
+    "evidence_checks": [
+      "precise_orbits",
+      "geometry_verified"
+    ]
+  },
+  {
+    "id": "corrections",
+    "depends_on": [
+      "interferometry"
+    ],
+    "zh": "几何、大气与潮汐改正",
+    "en": "Geometry, atmosphere and tide corrections",
+    "evidence_checks": [
+      "dem_datum_verified",
+      "dry_wet_delay",
+      "solid_tide",
+      "sign_verified"
+    ]
+  },
+  {
+    "id": "arc_fitting",
+    "depends_on": [
+      "corrections"
+    ],
+    "zh": "空间弧参数估计",
+    "en": "Spatial-arc parameter estimation",
+    "evidence_checks": [
+      "physical_model_reconstructed"
+    ]
+  },
+  {
+    "id": "unwrapping_quality",
+    "depends_on": [
+      "arc_fitting"
+    ],
+    "zh": "时空解缠与闭合检验",
+    "en": "Space-time unwrapping and closure",
+    "evidence_checks": [
+      "temporal_closure",
+      "spatial_closure",
+      "redundant_paths",
+      "complex_congruence"
+    ]
+  },
+  {
+    "id": "densification",
+    "depends_on": [
+      "unwrapping_quality"
+    ],
+    "zh": "多锚点一致路径加密",
+    "en": "Consistent multi-anchor densification",
+    "evidence_checks": [
+      "multiple_paths",
+      "anchor_separation",
+      "paths_recorded"
+    ]
+  },
+  {
+    "id": "epoch_inversion",
+    "depends_on": [
+      "densification"
+    ],
+    "zh": "速率与逐景位移恢复",
+    "en": "Velocity and epoch displacement",
+    "evidence_checks": [
+      "height_joint_fit",
+      "nonlinear_retained"
+    ]
+  },
+  {
+    "id": "robustness",
+    "depends_on": [
+      "epoch_inversion"
+    ],
+    "zh": "参数与参考敏感性检验",
+    "en": "Parameter and datum sensitivity",
+    "evidence_checks": [
+      "threshold_trials",
+      "date_reunwrap",
+      "reference_trials",
+      "integer_flags"
+    ]
+  },
+  {
+    "id": "freeze",
+    "depends_on": [
+      "robustness"
+    ],
+    "zh": "固定模型与参数",
+    "en": "Freeze model and parameters",
+    "evidence_checks": [
+      "frozen_before_validation"
+    ]
+  },
+  {
+    "id": "independent_validation",
+    "depends_on": [
+      "freeze"
+    ],
+    "zh": "独立影像预测检验",
+    "en": "Independent prediction assessment",
+    "evidence_checks": [
+      "holdout_only",
+      "shared_error_disclosed",
+      "prediction_scored"
+    ]
+  },
+  {
+    "id": "export",
+    "depends_on": [
+      "independent_validation"
+    ],
+    "zh": "地理编码与成果输出",
+    "en": "Geocoding and deliverables",
+    "evidence_checks": [
+      "index_aligned",
+      "quality_flags",
+      "units_signs",
+      "uncertainty_disclosed"
+    ]
+  }
+]

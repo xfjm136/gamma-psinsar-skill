@@ -1,0 +1,90 @@
+flowchart TB
+    subgraph data["数据准备"]
+        direction TB
+        slc["Sentinel-1 SLC影像<br/>升降轨分别处理"]
+        aux["精密轨道与DEM<br/>精轨与DEM高程基准核验"]
+        met["ERA5气象场 / PySolid固体潮"]
+    end
+    subgraph pre["影像预处理"]
+        direction TB
+        import["影像导入与参考几何"]
+        reg["TOPS精密配准<br/>强度匹配与ESD"]
+        mask["配准检验与区域掩膜"]
+    end
+    subgraph ps["PS网络建立与形变反演"]
+        direction TB
+        candidate["幅度离散度筛选"]
+        network["空间网络构建"]
+        arc["空间弧联合参数估计<br/>GAMMA def_mod_pt"]
+        unwrap["时空解缠与相位重建"]
+        gate{"相干性与闭合检验"}
+        backbone["PS骨干点确定"]
+        ifg["多参考点目标干涉<br/>时空基线筛选与点相位提取"]
+        geom["平地与地形相位去除"]
+        correct["大气与潮汐相位改正"]
+        reject["剔除不一致弧段<br/>补连边方案另行重算检验"]
+        dense["多锚点一致性检验与加密"]
+        model["速率与逐景位移恢复<br/>联合估计高程，保留非线性变化"]
+    end
+    subgraph corr["大气与潮汐改正"]
+        direction TB
+        delay["干湿延迟与固体潮计算<br/>ERA5 / PySolid"]
+        project["观测几何投影"]
+        phase["各景相位改正量"]
+    end
+    subgraph mdl["相位与形变模型"]
+        direction TB
+        arc_model["弧段相位模型<br/>φ = a·Δv + b·Δh + r"]
+        epoch_model["历元相位模型<br/>φ(t) = c + a(t)v + H(t)h + r(t)"]
+    end
+    subgraph qc["稳健性检验与独立验证"]
+        direction TB
+        robust["参数与参考敏感性检验<br/>阈值、日期取舍、参考组与整周分支"]
+        independent["独立影像验证<br/>预留景，短基线与跨年预测检验"]
+    end
+    subgraph out["成果输出"]
+        direction TB
+        geocode["地理编码"]
+        rate["平均LOS形变速率"]
+        series["LOS位移时间序列"]
+        quality["逐点质量与不确定性"]
+        candidate_area["沉降候选区"]
+    end
+    slc --> import
+    aux --> import
+    import --> reg
+    reg --> mask
+    mask --> candidate
+    mask --> ifg
+    candidate --> network
+    candidate --> ifg
+    network --> arc
+    ifg --> geom
+    geom --> correct
+    correct --> arc
+    arc --> unwrap
+    unwrap --> gate
+    gate -->|通过| backbone
+    gate -->|不通过| reject
+    backbone --> dense
+    dense --> model
+    met --> delay
+    delay --> project
+    project --> phase
+    phase --> correct
+    arc_model -.-> arc
+    epoch_model -.-> model
+    model --> robust
+    robust -->|模型与参数固定| independent
+    independent --> geocode
+    geocode --> rate
+    geocode --> series
+    geocode --> quality
+    geocode --> candidate_area
+    style data fill:#F3F3F3,stroke:#404040,stroke-dasharray:6 4
+    style pre fill:#F1F4F6,stroke:#404040,stroke-dasharray:6 4
+    style ps fill:#EAF1F7,stroke:#404040,stroke-dasharray:6 4
+    style corr fill:#F7F0E7,stroke:#404040,stroke-dasharray:6 4
+    style qc fill:#F1EFF5,stroke:#404040,stroke-dasharray:6 4
+    style mdl fill:#F3F0E7,stroke:#404040,stroke-dasharray:6 4
+    style out fill:#EDF3E8,stroke:#404040,stroke-dasharray:6 4

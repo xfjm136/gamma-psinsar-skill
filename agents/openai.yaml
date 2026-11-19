@@ -1,0 +1,4 @@
+interface:
+  display_name: "GAMMA PS-InSAR Skill"
+  short_description: "跨区域PS-InSAR工作流：Ubuntu环境、私密账户、模型与质量门槛"
+  default_prompt: "使用 $gamma-psinsar-skill 检查Ubuntu环境、数据账户与项目配置，按流程图推进PS-InSAR处理。"

@@ -1,0 +1,4 @@
+-r requirements.txt
+PyYAML>=6
+reportlab>=4
+pypdf>=4

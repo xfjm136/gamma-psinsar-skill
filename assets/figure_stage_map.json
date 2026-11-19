@@ -1,0 +1,37 @@
+{
+  "nodes": {
+    "slc": "inventory",
+    "aux": "inventory",
+    "met": "corrections",
+    "import": "coregistration",
+    "reg": "coregistration",
+    "mask": "coregistration",
+    "candidate": "candidate_selection",
+    "network": "arc_fitting",
+    "arc": "arc_fitting",
+    "unwrap": "unwrapping_quality",
+    "gate": "unwrapping_quality",
+    "backbone": "unwrapping_quality",
+    "ifg": "interferometry",
+    "geom": "corrections",
+    "correct": "corrections",
+    "reject": "unwrapping_quality",
+    "dense": "densification",
+    "model": "epoch_inversion",
+    "delay": "corrections",
+    "project": "corrections",
+    "phase": "corrections",
+    "arc_model": "arc_fitting",
+    "epoch_model": "epoch_inversion",
+    "robust": "robustness",
+    "independent": "independent_validation",
+    "geocode": "export",
+    "rate": "export",
+    "series": "export",
+    "quality": "export",
+    "candidate_area": "export"
+  },
+  "annotations": {
+    "model_parameter_freeze": "freeze"
+  }
+}
