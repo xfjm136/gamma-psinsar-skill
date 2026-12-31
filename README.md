@@ -90,20 +90,6 @@ The runner uses scripts/workflow_spec.json; the approved figure layout maps to t
 
 执行器与中英图通过阶段映射保持对应，图件沿用已确认的分区与连线结构，模型与辅助改正框解释科学关系。详见[流程与适配器](references/workflow.md)及[模型与质量](references/quality.md)。SBAS/MintPy和升降轨分解是按需分支，不自动提交付费任务，也不假设任意三维运动可解。
 
-## Privacy and validation / 隐私与验证
-
-    python -m unittest discover -s tests -v
-    python scripts/release_check.py
-    python scripts/release_check.py --staged
-
-Public files contain generic instructions and algorithms. No previous project reports, original private script archives, account settings, data, source paths or private Git history belong here. Adapters and logs stay local unless reviewed for sharing. Scan staged content as well as the working tree.
-
-公开文件只包含通用说明与算法，不含既往项目报告、原私有脚本归档、账户设置、数据、个人路径或私有Git历史。本地适配器和日志不自动公开；发布前审查工作区和暂存内容。
-
-Tests check synthetic recovery, identifiability, nonlinear displacement retention, path containment, credential permissions, dependency invalidation and freeze order. They are not GNSS validation, full licensed processing or proof of installation compatibility everywhere.
-
-测试验证软件数值和执行约束，不能替代外部GNSS、真实GAMMA全链或各架构安装验收。阈值是标定起点，闭合容限不是外部位移精度，内部参考也不是绝对稳定基准。
-
 ## Official references / 官方依据
 
 - [MintPy installation](https://mintpy.readthedocs.io/en/latest/installation/) / MintPy安装。
